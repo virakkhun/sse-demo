@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SSE Demo</title>
+  </head>
+  <body>
+    <h1>Server-Sent Events Demo</h1>
+    <p>Current Time: <span id="time">Connecting...</span></p>
+
+    <script>
+      const eventSource = new EventSource("/events");
+
+      eventSource.onmessage = (event) => {
+        document.getElementById("time").textContent = event.data;
+      };
+
+      eventSource.onerror = (err) => {
+        console.error("SSE connection error:", err);
+        eventSource.close();
+      };
+    </script>
+  </body>
+</html>
